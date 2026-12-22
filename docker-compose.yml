@@ -37,6 +37,20 @@ services:
       - ./backend:/app
       - backend-vendor:/app/vendor
 
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: encuesta
+      PMA_PASSWORD: encuesta
+    ports:
+      - "8080:80"
+
 volumes:
   encuesta-db:
   backend-vendor:
