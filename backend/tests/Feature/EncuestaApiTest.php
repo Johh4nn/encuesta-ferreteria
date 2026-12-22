@@ -113,4 +113,35 @@ class EncuestaApiTest extends TestCase
         $respuesta->assertJsonFragment(['texto' => 'Pregunta activa']);
         $respuesta->assertJsonMissing(['texto' => 'Pregunta inactiva']);
     }
+
+    public function test_respuesta_texto_no_puede_superar_500_caracteres(): void
+    {
+        $preguntaTexto = Pregunta::create([
+            'texto' => 'Describe tu proyecto',
+            'tipo' => 'texto',
+            'sugerencia' => 'Incluye información relevante.',
+            'activa' => true,
+            'obligatoria' => false,
+        ]);
+
+        $respuestaValida = $this->postJson('/api/envios', [
+            'respuestas' => [
+                ['pregunta_id' => $preguntaTexto->id, 'valor' => str_repeat('a', 500)],
+            ],
+        ]);
+
+        $respuestaValida->assertCreated();
+        $this->assertDatabaseCount('envios', 1);
+        $this->assertDatabaseCount('respuestas', 1);
+
+        $respuestaInvalida = $this->postJson('/api/envios', [
+            'respuestas' => [
+                ['pregunta_id' => $preguntaTexto->id, 'valor' => str_repeat('a', 501)],
+            ],
+        ]);
+
+        $respuestaInvalida->assertUnprocessable();
+        $this->assertDatabaseCount('envios', 1);
+        $this->assertDatabaseCount('respuestas', 1);
+    }
 }
