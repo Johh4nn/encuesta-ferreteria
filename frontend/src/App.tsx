@@ -8,7 +8,13 @@ function App() {
     case '/encuesta':
       return <Encuesta />
     default:
-      return <main>Encuesta para abrir una ferretería</main>
+      return (
+        <main className="pagina">
+          <section className="contenedor tarjeta">
+            <h1 className="titulo">Encuesta para abrir una ferretería</h1>
+          </section>
+        </main>
+      )
   }
 }
 
