@@ -176,7 +176,7 @@ export default function Encuesta() {
         {!cargandoPreguntas && preguntas.length > 0 && (
           <form onSubmit={enviarRespuestas}>
             <ol className="lista">
-              {preguntas.map((pregunta) => {
+              {preguntas.map((pregunta, indice) => {
                 const seleccion = selecciones[pregunta.id]
                 const opcionSeleccionada = pregunta.tipo === 'opcion' && typeof seleccion === 'number'
                   ? pregunta.opciones.find((opcion) => opcion.id === seleccion)
@@ -184,6 +184,9 @@ export default function Encuesta() {
 
                 return (
                   <li key={pregunta.id}>
+                    <p className="texto" aria-live="polite">
+                      Pregunta {indice + 1} de {preguntas.length}
+                    </p>
                     <fieldset>
                       <legend className="etiqueta">
                         {pregunta.texto}
