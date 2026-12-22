@@ -1,0 +1,37 @@
+/* Barra compartida por todas las páginas. Usa las variables de estilos.css. */
+
+.navegacion {
+  background: var(--color-enfasis);
+}
+
+.navegacion ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin-block: 0;
+  padding: 0 var(--espaciado-2);
+  list-style: none;
+}
+
+.navegacion a {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 var(--espaciado-3);
+  border-block: 3px solid transparent;
+  color: var(--color-superficie);
+  text-decoration: none;
+}
+
+.navegacion a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.navegacion a:focus-visible {
+  outline-offset: -3px;
+}
+
+.navegacion a[aria-current="page"] {
+  border-bottom-color: var(--color-secundario);
+  font-weight: 700;
+}
