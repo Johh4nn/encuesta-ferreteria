@@ -1,0 +1,17 @@
+# Secretos: nunca deben entrar en la imagen.
+.env
+.env.*
+!.env.example
+auth.json
+storage/*.key
+
+# Se generan dentro de la imagen o solo sirven en desarrollo.
+.git
+vendor
+node_modules
+bootstrap/cache/*.php
+database/*.sqlite*
+storage/logs/*.log
+storage/framework/views/*.php
+.phpunit.result.cache
+.phpunit.cache
